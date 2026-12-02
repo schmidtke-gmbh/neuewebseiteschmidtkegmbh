@@ -14,6 +14,23 @@
     } catch (e) {}
   });
 
+  // Regionskarte: Kunde in der Liste ↔ Bogen und Bild auf der Karte
+  $$('.rg-grid').forEach(function (grid) {
+    var teile = function (k) { return $$('[data-k="' + k + '"]', grid); };
+    var an = function (k) { grid.classList.add('on'); teile(k).forEach(function (el) { el.classList.add('on'); }); };
+    var aus = function () { grid.classList.remove('on'); $$('.on', grid).forEach(function (el) { el.classList.remove('on'); }); };
+    $$('.rg-kunden a, .rg-pin', grid).forEach(function (el) {
+      el.addEventListener('mouseenter', function () { an(el.getAttribute('data-k')); });
+      el.addEventListener('mouseleave', aus);
+      el.addEventListener('focus', function () { an(el.getAttribute('data-k')); });
+      el.addEventListener('blur', aus);
+    });
+    $$('.rg-pin', grid).forEach(function (pin) {
+      pin.style.cursor = 'pointer';
+      pin.addEventListener('click', function () { var a = grid.querySelector('.rg-kunden a[data-k="' + pin.getAttribute('data-k') + '"]'); if (a) location.href = a.href; });
+    });
+  });
+
   // Rechner im Ratgeber
   $$('[data-calc]').forEach(function (box) {
     var get = function (k) { return +box.querySelector('[data-i="' + k + '"]').value; };
