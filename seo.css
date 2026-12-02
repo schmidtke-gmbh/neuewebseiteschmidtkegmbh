@@ -298,7 +298,3 @@
 .sx-art-head .lead { margin-top: 18px; max-width: 680px; color: rgba(255, 255, 255, .72); }
 @media (max-width: 760px) { .sx-code { font-size: 12px; padding: 18px; text-align: left; } .sx-art-head .lead { margin-left: auto; margin-right: auto; } }
 
-/* Agenturmarkt-Widget in der Kontaktkarte (Rottweil) */
-.sx-am { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); width: auto; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
-.sx-am .trustmarkt-widget { width: 100% !important; margin: 0; }
-.sx-am .agency-score-fallback { width: 100%; box-shadow: none; }
