@@ -24,10 +24,6 @@
 .sx-nap li { display: flex; align-items: center; gap: 10px; font-size: 14.5px; font-weight: 700; }
 .sx-nap li svg { flex: none; width: 30px; height: 30px; padding: 7px; border-radius: 9px; background: var(--paper); color: var(--red); }
 .sx-nap li a:hover { color: var(--red); }
-.sx-gbew { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--slate); }
-.sx-gbew svg { flex: none; width: 18px; height: 18px; }
-.sx-gbew .gbew-s { color: #f5b301; letter-spacing: 1px; font-size: 13px; }
-.sx-gbew b { color: var(--ink); }
 .sx-route .pl svg { width: 16px; height: 16px; }
 
 /* KI: Chatfenster läuft wie im Reiter der Startseite ab (dort an .panel.on gebunden) */
@@ -301,3 +297,8 @@
 .sx-case img { object-fit: cover; }
 .sx-art-head .lead { margin-top: 18px; max-width: 680px; color: rgba(255, 255, 255, .72); }
 @media (max-width: 760px) { .sx-code { font-size: 12px; padding: 18px; text-align: left; } .sx-art-head .lead { margin-left: auto; margin-right: auto; } }
+
+/* Agenturmarkt-Widget in der Kontaktkarte (Rottweil) */
+.sx-am { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); width: auto; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+.sx-am .trustmarkt-widget { width: 100% !important; margin: 0; }
+.sx-am .agency-score-fallback { width: 100%; box-shadow: none; }

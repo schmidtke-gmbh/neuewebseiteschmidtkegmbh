@@ -145,19 +145,6 @@
     } catch (e) { /* ohne Sitzungsspeicher (privater Modus) geht es ohne Herkunft weiter */ }
   })();
 
-  /* ── Google-Bewertungen in der Fußzeile: Im Seitenquelltext steht ein fester Stand (15.11.2026: 5,0 bei 47). Auf der echten Adresse holt
-     dieses Stück den aktuellen Stand von der eigenen Netlify-Funktion (netlify/functions/bewertungen.mjs, höchstens zweimal am Tag gegen
-     DataForSEO). Antwortet sie nicht oder liefert Unsinn, bleibt der feste Stand stehen. Es wird nichts von Google geladen. ── */
-  (function () {
-    var el = $('[data-gbew]');
-    if (!el || !window.fetch || !/(^|\.)schmidtke-gmbh\.de$/.test(location.hostname)) return;
-    fetch('/.netlify/functions/bewertungen').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-      if (!d || !(d.wert >= 1 && d.wert <= 5) || !(d.anzahl >= 1)) return;
-      $('[data-gbew-wert]', el).textContent = d.wert.toFixed(1).replace('.', ',');
-      $('[data-gbew-zahl]', el).textContent = String(Math.round(d.anzahl));
-    }).catch(function () {});
-  })();
-
   /* ── Einblenden beim Scrollen ── */
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });

@@ -10,7 +10,7 @@
       '<span class="agency-score-copy">' +
         '<span class="agency-score-title">Agentur-Score</span>' +
         '<span class="agency-score-rating">4,9 <small aria-hidden="true">★★★★★</small></span>' +
-        '<span class="agency-score-meta">Hervorragend · 76 Bewertungen · AgenturMarkt</span>' +
+        '<span class="agency-score-meta">Hervorragend · 79 Bewertungen · AgenturMarkt</span>' +
       '</span>';
   }
 
@@ -25,7 +25,7 @@
     fallback.href = 'https://agenturmarkt.de/agentur/schmidtke-gmbh-rottweil';
     fallback.target = '_blank';
     fallback.rel = 'noopener noreferrer';
-    fallback.setAttribute('aria-label', 'Schmidtke GmbH bei AgenturMarkt: Agentur-Score 4,9 bei 76 Bewertungen');
+    fallback.setAttribute('aria-label', 'Schmidtke GmbH bei AgenturMarkt: Agentur-Score 4,9 bei 79 Bewertungen');
     fallback.innerHTML = fallbackMarkup();
     widget.insertAdjacentElement('afterend', fallback);
     return fallback;
