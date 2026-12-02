@@ -467,3 +467,48 @@
   .fs-wissen .sx-body, .fs-wissen .sx-toc { text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) { .fs-panel { animation: none; } }
+
+/* ── Artikel YouTube/GEO (02.12., Runde 2): Balken, Kette, Zahlen ── */
+.sx-bars { margin: 30px 0; padding: 26px 26px 20px; border-radius: 22px; background: #fff; box-shadow: 0 1px 0 rgba(10, 26, 51, 0.06), 0 24px 50px -34px rgba(10, 26, 51, 0.35); }
+.sx-bars figcaption { margin-bottom: 18px; font-weight: 700; font-size: 17px; color: var(--ink); text-wrap: balance; }
+.sx-bars ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.sx-bars li { display: grid; grid-template-columns: 168px 1fr 64px; align-items: center; gap: 14px; font-size: 15px; color: var(--slate); }
+.sx-bars li b { position: relative; height: 14px; border-radius: 99px; background: rgba(10, 26, 51, 0.07); overflow: hidden; }
+.sx-bars li b i { position: absolute; inset: 0 auto 0 0; width: max(4px, var(--w)); border-radius: inherit; background: #8a97ab; transform-origin: left; transition: transform 1.1s cubic-bezier(.2, .7, .2, 1) .15s; }
+.sx-bars li.hl { color: var(--ink); font-weight: 700; }
+.sx-bars li.hl b i { background: var(--red); }
+.sx-bars li em { font-style: normal; font-family: var(--mono); font-size: 14px; text-align: right; color: var(--ink); }
+.sx-bars .rv:not(.in) li b i, .sx-bars.rv:not(.in) li b i { transform: scaleX(0); }
+.sx-bars small { display: block; margin-top: 16px; font-size: 12.5px; color: var(--slate); }
+
+.sx-kette { list-style: none; margin: 30px 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; counter-reset: k; }
+.sx-kette li { position: relative; padding: 18px 16px; border-radius: 18px; background: #0a1a33; color: rgba(255, 255, 255, 0.72); font-size: 13.5px; line-height: 1.45; }
+.sx-kette li:last-child { background: var(--red); color: #fff; }
+.sx-kette li:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: -9px; width: 8px; height: 8px; border-top: 2px solid var(--red); border-right: 2px solid var(--red); transform: translateY(-50%) rotate(45deg); z-index: 1; }
+.sx-kette i { display: grid; place-items: center; width: 28px; height: 28px; margin-bottom: 12px; border-radius: 50%; background: rgba(255, 255, 255, 0.12); color: #fff; font-style: normal; font-weight: 700; font-size: 13px; }
+.sx-kette b { display: block; margin-bottom: 6px; color: #fff; font-size: 15.5px; }
+
+.sx-zahlen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 26px 0; }
+.sx-zahlen a { display: block; padding: 22px 20px; border-radius: 20px; background: #fff; text-decoration: none; color: var(--slate); box-shadow: 0 24px 50px -36px rgba(10, 26, 51, 0.4); transition: transform .3s, box-shadow .3s; }
+.sx-zahlen a:hover { transform: translateY(-3px); box-shadow: 0 30px 60px -34px rgba(10, 26, 51, 0.5); }
+.sx-zahlen b { display: block; font-size: 34px; letter-spacing: -0.03em; color: var(--red); white-space: nowrap; }
+.sx-zahlen span { display: block; margin-top: 4px; font-weight: 700; color: var(--ink); font-size: 15px; }
+.sx-zahlen small { display: block; margin-top: 8px; font-size: 13px; }
+
+@media (max-width: 1080px) {
+  .sx-kette { grid-template-columns: 1fr; gap: 12px; }
+  .sx-kette li { display: grid; grid-template-columns: 28px 1fr; column-gap: 14px; }
+  .sx-kette i { grid-row: span 2; margin: 0; }
+  .sx-kette li:not(:last-child)::after { top: auto; bottom: -9px; right: auto; left: 29px; transform: rotate(135deg); }
+}
+@media (max-width: 760px) {
+  .sx-bars { padding: 20px 18px 16px; }
+  .sx-bars li { grid-template-columns: 1fr 56px; row-gap: 6px; font-size: 14px; }
+  .sx-bars li b { grid-column: 1 / -1; grid-row: 2; }
+  .sx-bars small { font-size: 12.5px; }
+  .sx-zahlen { grid-template-columns: 1fr; }
+  .sx-zahlen b { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { .sx-bars li b i { transition: none; transform: none !important; } }
+
+.sx-vgl td, .sx-vgl th, .sx-kette span, .sx-zahlen small, .sx-krit span { text-wrap: pretty; }
