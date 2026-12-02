@@ -303,3 +303,4 @@
 .trustmarkt-widget.tm-voll, .agenturmarkt-mobile .trustmarkt-widget.tm-voll { display: block !important; }
 .sx-tm { margin-top: 36px; }
 .sx-tm .trustmarkt-widget a { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.tm-voll iframe { height: 100% !important; }
