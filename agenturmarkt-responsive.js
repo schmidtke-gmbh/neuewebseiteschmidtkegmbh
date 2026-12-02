@@ -32,7 +32,7 @@
   }
 
   function loadDesktopWidget() {
-    if (mobileQuery.matches || document.querySelector('script[data-agenturmarkt-loader]')) return;
+    if ((mobileQuery.matches && !document.querySelector('.trustmarkt-widget.tm-voll')) || document.querySelector('script[data-agenturmarkt-loader]')) return;
 
     var script = document.createElement('script');
     script.src = widgetSrc;
@@ -44,11 +44,11 @@
 
   function applyMode() {
     document.documentElement.classList.toggle('agenturmarkt-mobile', mobileQuery.matches);
-    if (!mobileQuery.matches) loadDesktopWidget();
+    loadDesktopWidget();
   }
 
   function init() {
-    document.querySelectorAll('.trustmarkt-widget').forEach(ensureFallback);
+    document.querySelectorAll('.trustmarkt-widget:not(.tm-voll)').forEach(ensureFallback);
     applyMode();
 
     if (typeof mobileQuery.addEventListener === 'function') {

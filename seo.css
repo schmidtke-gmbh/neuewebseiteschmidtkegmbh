@@ -298,3 +298,8 @@
 .sx-art-head .lead { margin-top: 18px; max-width: 680px; color: rgba(255, 255, 255, .72); }
 @media (max-width: 760px) { .sx-code { font-size: 12px; padding: 18px; text-align: left; } .sx-art-head .lead { margin-left: auto; margin-right: auto; } }
 
+
+/* Volle Agenturmarkt-Widgets (Karussell) auch am Handy zeigen */
+.trustmarkt-widget.tm-voll, .agenturmarkt-mobile .trustmarkt-widget.tm-voll { display: block !important; }
+.sx-tm { margin-top: 36px; }
+.sx-tm .trustmarkt-widget a { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
