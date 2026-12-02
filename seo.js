@@ -31,6 +31,24 @@
     });
   });
 
+  // Fallstudien nach Ziel: Reiter (ohne Skript bleiben alle Fälle sichtbar)
+  $$('[data-fs-root]').forEach(function (root) {
+    var tabs = $$('.fs-tab', root), panels = $$('[data-fs]', root);
+    var zeig = function (i, fokus) {
+      tabs.forEach(function (t, j) { t.setAttribute('aria-selected', j === i ? 'true' : 'false'); t.tabIndex = j === i ? 0 : -1; });
+      panels.forEach(function (p, j) { p.hidden = j !== i; });
+      if (fokus) tabs[i].focus();
+    };
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { zeig(i); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); zeig((i + 1) % tabs.length, true); }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); zeig((i - 1 + tabs.length) % tabs.length, true); }
+      });
+    });
+    zeig(0);
+  });
+
   // Rechner im Ratgeber
   $$('[data-calc]').forEach(function (box) {
     var get = function (k) { return +box.querySelector('[data-i="' + k + '"]').value; };
