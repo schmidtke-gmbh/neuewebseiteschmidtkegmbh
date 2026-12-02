@@ -1,0 +1,45 @@
+/* SEO-Seiten Dezember 2026: kleine Helfer. Läuft nach v2.js. */
+(function () {
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  // „Jetzt geöffnet“ an der Kontaktkarte (Mo–Fr 9–17 Uhr, Zeit in Deutschland)
+  $$('[data-offen]').forEach(function (el) {
+    try {
+      var t = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', weekday: 'short', hour: 'numeric', hour12: false }).formatToParts(new Date());
+      var tag = t.find(function (p) { return p.type === 'weekday'; }).value;
+      var std = +t.find(function (p) { return p.type === 'hour'; }).value;
+      var offen = ['Mo', 'Di', 'Mi', 'Do', 'Fr'].indexOf(tag.replace('.', '')) > -1 && std >= 9 && std < 17;
+      el.textContent = offen ? 'Jetzt erreichbar · bis 17 Uhr' : 'Mo–Fr 9–17 Uhr';
+      el.classList.toggle('zu', !offen);
+    } catch (e) {}
+  });
+
+  // Rechner im Ratgeber
+  $$('[data-calc]').forEach(function (box) {
+    var get = function (k) { return +box.querySelector('[data-i="' + k + '"]').value; };
+    var fmt = function (n) { return n.toLocaleString('de-DE'); };
+    var run = function () {
+      var h = get('h'), n = get('n'), e = get('e'), std = h * n;
+      box.querySelector('[data-o="h"]').textContent = h;
+      box.querySelector('[data-o="n"]').textContent = n;
+      box.querySelector('[data-o="e"]').textContent = fmt(e) + ' €';
+      box.querySelector('[data-r="std"]').textContent = fmt(std) + ' Std.';
+      box.querySelector('[data-r="eur"]').textContent = fmt(std * e) + ' €';
+    };
+    $$('input', box).forEach(function (i) { i.addEventListener('input', run); });
+    run();
+  });
+
+  // Inhaltsverzeichnis: aktuellen Abschnitt markieren
+  var toc = $$('.sx-toc a');
+  if (toc.length && 'IntersectionObserver' in window) {
+    var ziele = toc.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        toc.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    ziele.forEach(function (z) { io.observe(z); });
+  }
+})();
