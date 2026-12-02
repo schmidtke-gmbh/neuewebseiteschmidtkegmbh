@@ -17,7 +17,12 @@ Kontakt: Schmidtke GmbH, Neckartal 200, 78628 Rottweil, Deutschland · Telefon +
 
 ## Ratgeber
 
+- [Ratgeber-Übersicht](https://schmidtke-gmbh.de/ratgeber): Alle Artikel der Schmidtke GmbH zu YouTube, Video und KI-Sichtbarkeit.
 - [YouTube-Agentur oder selbst machen? Der Vergleich](https://schmidtke-gmbh.de/youtube-agentur-oder-selbst-machen): Lohnt sich eine YouTube-Agentur oder baust du den Kanal selbst auf? Zeit, Kosten, Know-how im Vergleich, mit Rechner und 7 Kriterien für eine gute Agentur.
+- [YouTube für Unternehmen: Lohnt sich das?](https://schmidtke-gmbh.de/youtube-fuer-unternehmen): Lohnt sich YouTube für dein Unternehmen? Wann ja, wann nein, welche Videos Kunden bringen und wie du startest. Mit echten Beispielen aus Praxis und Handwerk.
+- [Generative Engine Optimization (GEO) einfach erklärt](https://schmidtke-gmbh.de/generative-engine-optimization): Was GEO ist, wie es sich von SEO unterscheidet und was Unternehmen konkret tun können, damit ChatGPT, Gemini und Google-KI sie nennen. Mit Checkliste.
+- [llms.txt erklärt: Nutzen, Aufbau und Vorlage](https://schmidtke-gmbh.de/llms-txt): Was ist eine llms.txt, wer liest sie wirklich und lohnt sie sich? Ehrliche Einordnung, Aufbau mit echtem Beispiel und eine Vorlage zum Kopieren.
+- [Recruiting-Video: Ablauf, Inhalte und Beispiele](https://schmidtke-gmbh.de/recruiting-video): Was in ein Recruiting-Video gehört, wie lang es sein sollte, wie der Dreh abläuft und wo du es zeigst. Mit Beispielen aus Kanzlei und Praxis.
 
 ## Fallstudien
 

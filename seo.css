@@ -294,3 +294,10 @@
   .sx-zentrum text { font-size: 30px; stroke-width: 8px; }
   .sx-map-card { padding: 14px; }
 }
+
+/* Ratgeber: Code-Beispiel (llms.txt) */
+.sx-code { margin: 22px 0; padding: 22px 24px; border-radius: 18px; background: #07162a; color: #dfe6f1; font: 13.5px/1.65 var(--mono, ui-monospace, monospace); overflow-x: auto; white-space: pre; box-shadow: 0 18px 50px -30px rgba(7, 22, 42, .5); }
+.sx-code code { font: inherit; }
+.sx-case img { object-fit: cover; }
+.sx-art-head .lead { margin-top: 18px; max-width: 680px; color: rgba(255, 255, 255, .72); }
+@media (max-width: 760px) { .sx-code { font-size: 12px; padding: 18px; text-align: left; } .sx-art-head .lead { margin-left: auto; margin-right: auto; } }
